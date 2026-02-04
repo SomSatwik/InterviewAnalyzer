@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "Interview Coach API",
+    "description": "API Collection for AI-Powered Interview Preparation Platform",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"jobTitle\": \"Software Engineer\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jonathan\",\n  \"lastName\": \"Doe\",\n  \"jobTitle\": \"Senior Software Engineer\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interview Management",
+      "item": [
+        {
+          "name": "Create Interview Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"interviewQuestion\": \"Tell me about a challenging project you worked on\",\n  \"sessionTitle\": \"Technical Interview - Round 1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/interviews/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "interviews", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Interview Session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/interviews/sessions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "interviews", "sessions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get User Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/interviews/users/1/sessions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "interviews", "users", "1", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Analyze Interview",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcription\": \"I worked on a complex microservices project that involved designing a distributed system. We used Spring Boot to create independent services that could scale independently. The main challenge was managing data consistency across services and implementing proper monitoring. I led the architecture design and helped the team implement the solution. Through this project, I learned a lot about system design and team collaboration. It was a great learning experience.\",\n  \"responseDurationSeconds\": 120,\n  \"totalFrames\": 3600,\n  \"faceDetectionFrames\": 3400,\n  \"averageFaceDirection\": 3.5,\n  \"averageHeadTilt\": 8.5,\n  \"excessiveMovementCount\": 2,\n  \"gestureCount\": 9,\n  \"smileFrames\": 900\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/interviews/1/analyze",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "interviews", "1", "analyze"]
+            }
+          }
+        },
+        {
+          "name": "Get Feedback Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/interviews/1/feedback",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "interviews", "1", "feedback"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
